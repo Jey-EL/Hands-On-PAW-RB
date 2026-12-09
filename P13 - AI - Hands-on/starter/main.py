@@ -1,3 +1,4 @@
+import asyncio
 import os
 from typing import Literal
 import httpx
@@ -81,6 +82,7 @@ async def tanya_llm(sistem: str, isi: str) -> Ringkasan:
 @app.post("/ringkas", response_model=Ringkasan)
 async def ringkas(data: TeksIn):
     if MODE == "tiruan":
+        await asyncio.sleep(4)
         kalimat = [k.strip() for k in data.teks.split(".") if k.strip()]
         poin_contoh = kalimat[:3] if kalimat else [data.teks[:120]]
         teks_lower = data.teks.lower()
