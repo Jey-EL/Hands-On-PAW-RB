@@ -15,7 +15,7 @@ export default function Beranda() {
 
   // TODO 3: ambil data dari /matkul.json dengan keadaan memuat dan gagal
   useEffect(() => {
-    fetch("/matkul.json")
+    fetch("http://localhost:8000/matkul")
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.json();
